@@ -1,0 +1,202 @@
+/* =======================================================================
+   Life System: Dashboard styling
+   Same look as before (2px accent outlines, accent-filled hover), polished:
+   - container resets are scoped to the dashboard blocks only (the old
+     `div:has(.goal-button-row)` rule also stripped the page's own centring
+     margins, which pushed the dashboard to the left in Reading view)
+   - buttons sit on an even grid, so both rows line up column-for-column
+   - smoother hover / press / keyboard-focus states
+   ========================================================================== */
+
+/* --- 1. RESET: strip Obsidian's block chrome around dashboard blocks --- */
+
+/* Button rows: the HTML block wrapper (Reading view + Live Preview) */
+.markdown-rendered .el-div:has(> .goal-button-row),
+.cm-embed-block:has(.goal-button-row),
+.cm-embed-block:has(.goal-button-row):hover,
+.cm-html-embed:has(.goal-button-row),
+.cm-html-embed:has(.goal-button-row):hover {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent !important;
+}
+
+/* Live Preview's "</>" edit icon sat on top of the last button; hide it
+   (the HTML is still editable in Source mode) */
+.cm-embed-block:has(.goal-button-row) .edit-block-button {
+    display: none !important;
+}
+
+/* Embeds: the Dataview block that hosts each Sync Embed */
+.clean-sync-embed,
+.clean-sync-embed:hover,
+.clean-sync-embed .dataview.plugin-dataviewjs,
+.clean-sync-embed .dataview.plugin-dataviewjs:hover,
+.clean-sync-embed .markdown-embed,
+.clean-sync-embed .markdown-embed:hover,
+.clean-sync-embed .markdown-embed-content,
+.clean-sync-embed pre,
+.clean-sync-embed pre:hover {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent !important;
+    margin: 0 !important;
+}
+
+/* Strip Obsidian's default embed left-line and code-block icons */
+.clean-sync-embed {
+    --embed-border-start: transparent !important;
+    --embed-border-left: transparent !important;
+}
+
+.clean-sync-embed .code-block-flair {
+    display: none !important;
+}
+
+/* --- 2. GOAL EMBEDS --- */
+
+.clean-sync-embed h2 {
+    margin: 1.4em 0 0.4em !important;
+    scroll-margin-top: 16px; /* room above a section the Create buttons jump to */
+}
+
+.clean-sync-embed .sync-container {
+    border: 2px solid var(--interactive-accent) !important;
+    border-radius: 10px !important;
+    padding: 16px 20px !important;
+    margin: 10px 0 !important;
+    display: block !important;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.clean-sync-embed .sync-container:hover,
+.clean-sync-embed .sync-container:focus-within {
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--interactive-accent) 18%, transparent) !important;
+}
+
+/* Quiet variant (style: "quiet"), used in the Weekly Review:
+   thin dashed grey outline, no hover glow */
+.clean-sync-embed.sync-embed-quiet .sync-container {
+    border: 1px dashed var(--background-modifier-border-hover, var(--text-faint)) !important;
+    transition: none;
+}
+
+.clean-sync-embed.sync-embed-quiet .sync-container:hover,
+.clean-sync-embed.sync-embed-quiet .sync-container:focus-within {
+    box-shadow: none !important;
+}
+
+/* Quiet box shows just the goal list of a quarterly plan: hide the plan's
+   subtitle line, the blank line after it, and its headings ("Quarterly Objectives") */
+.sync-embed-quiet .cm-content > .cm-line:first-child,
+.sync-embed-quiet .cm-content > .cm-line:first-child + .cm-line:has(> br:only-child),
+.sync-embed-quiet .cm-line.HyperMD-header {
+    display: none !important;
+}
+
+/* Boxes load as they scroll into view: hide the "Loading ..." text and
+   fade the note in, instead of a flash of placeholder then content */
+.clean-sync-embed .sync-embed-placeholder {
+    visibility: hidden;
+}
+
+.clean-sync-embed .sync-embed:not(.sync-embed-loading) {
+    animation: clean-sync-fade-in 0.25s ease-out;
+}
+
+@keyframes clean-sync-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- 3. BUTTONS --- */
+
+.goal-button-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 12px 0 8px;
+    padding: 0;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.goal-button {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 8px 16px !important;
+    background-color: var(--background-primary) !important;
+    background-image: none !important; /* no external-link arrow */
+    border: 2px solid var(--interactive-accent) !important;
+    border-radius: 8px;
+    color: var(--text-normal) !important;
+    font-size: 0.9em;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    outline: none !important;
+    box-shadow: none !important;
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.18s ease;
+}
+
+/* Hover: fill with accent and lift (border width unchanged, so nothing shifts) */
+.goal-button:hover,
+.markdown-rendered .goal-button:hover,
+.goal-button-row a:hover {
+    background-color: var(--interactive-accent) !important;
+    color: var(--text-on-accent, white) !important;
+    text-decoration: none !important;
+    border: 2px solid var(--interactive-accent) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--interactive-accent) 30%, transparent) !important;
+}
+
+/* Press */
+.goal-button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--interactive-accent) 25%, transparent) !important;
+}
+
+/* Keyboard focus */
+.goal-button:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--interactive-accent) 40%, transparent) !important;
+}
+
+/* Phones: two per row, wrap long labels */
+@media (max-width: 480px) {
+    .goal-button-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .goal-button {
+        white-space: normal;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clean-sync-embed .sync-embed:not(.sync-embed-loading) {
+        animation: none;
+    }
+    .goal-button,
+    .clean-sync-embed .sync-container {
+        transition: none;
+    }
+    .goal-button:hover,
+    .goal-button:active {
+        transform: none;
+    }
+}
