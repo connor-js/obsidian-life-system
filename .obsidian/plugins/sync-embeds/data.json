@@ -1,0 +1,12 @@
+{
+  "embedHeight": "auto",
+  "maxEmbedHeight": "none",
+  "collapsePropertiesByDefault": true,
+  "showInlineTitle": true,
+  "enableCommandInterception": true,
+  "gapBetweenEmbeds": "16px",
+  "lazyLoadThreshold": "100px",
+  "showFocusHighlight": false,
+  "showHeaderHints": true,
+  "debugMode": false
+}
