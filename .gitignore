@@ -1,0 +1,15 @@
+# per-device Obsidian state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+# plugin code is installed from the community browser / BRAT; only settings (data.json) are tracked
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/manifest.json
+.obsidian/plugins/*/styles.css
+.obsidian/plugins/obsidian42-brat/brat-migrations.json
+# Using this as your real vault in a public repo? Uncomment these to keep your notes private:
+# 02 Plans/**/*.md
+# 03 Reviews/**/*.md
+# 04 Notes/**/*.md
+.DS_Store
